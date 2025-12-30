@@ -1,0 +1,42 @@
+<!-- <div [(ngModel)]="language" ngbRadioGroup>
+  <label class="btn btn-primary">
+    <input type="radio" value="en" /> English
+  </label>
+  <label class="btn btn-primary">
+    <input type="radio" value="fr" /> Français
+  </label>
+</div>
+<hr /> -->
+
+<!--   <form class="form-inline" >
+    <div class="form-group">
+      <div class="input-group">
+        <input class="form-control" placeholder="dd-mm-yyyy"
+               name="dp" [(ngModel)]="model" ngbDatepicker #d="ngbDatepicker">
+        <div class="input-group-addon" (click)="d.toggle()" >
+          <img src="img/calendar-icon.svg" style="width: 1.2rem; height: 1rem; cursor: pointer;"/>
+        </div>
+      </div>
+    </div>
+  </form>
+   -->
+
+<div class="col-2">
+  <div class="input-group">
+    <input
+      class="form-control"
+      placeholder="dd/MM/yyyy"
+      name="dp"
+      [(ngModel)]="model"
+      ngbDatepicker
+      #d="ngbDatepicker"
+    />
+    <button
+      class="btn btn-outline-secondary bi bi-calendar3"
+      (click)="d.toggle()"
+      type="button"
+    ></button>
+  </div>
+</div>
+
+

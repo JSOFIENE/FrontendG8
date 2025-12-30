@@ -1,0 +1,228 @@
+<div class="modal-header">
+  <h4 class="modal-title" id="modal-basic-title">
+    Clôtuer partie: {{ codepart }}
+  </h4>
+
+  <button
+    type="button"
+    class="btn-close close pull-right"
+    aria-label="Close"
+    (click)="activeModal.dismiss('Cross click')"
+  >
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <div class="row">
+    <hr color="blue" size="10" />
+    <h4 class="modal-title" id="modal-basic-title">Montant à payer</h4>
+    
+  </div>
+<div class="form-check" class="col-sm-4">
+<label class="form-check-label" for="{{ RadioTotal }}">
+  <input
+    class="form-check-input"
+    type="radio"
+    name="groupeMontant"
+    id="{{ RadioTotal }}"
+    value="{{ RadioTotal }}"
+    checked
+    (click)="radioSelected(this.Bpart.tot_partie)"
+  />
+  {{ RadioTotal }}: {{ this.Bpart.tot_partie }}
+</label>
+</div>
+  <div class="form-check" class="col-sm-4">
+    <label class="form-check-label" for="{{ RadioCompt }}">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="groupeMontant"
+        id="{{ RadioCompt }}"
+        value="{{ RadioCompt }}"
+        [checked]="MntComptCheked"
+        [(ngModel)]="MntComptCheked"
+        (click)="radioSelected(this.Bpart.tot_compteur)"
+      />
+      {{ RadioCompt }}: {{ this.Bpart.tot_compteur }}
+    </label>
+  </div>
+  <div class="form-check" class="col-sm-5">
+    <label class="form-check-label" for="{{ RadioCons }}">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="groupeMontant"
+        id="{{ RadioCons }}"
+        value="{{ RadioCons }}"
+        [checked]="MntConsCheked"
+        [(ngModel)]="MntConsCheked"
+        (click)="radioSelected(this.Bpart.tot_conso)"
+      />
+      {{ RadioCons }}: {{ this.Bpart.tot_conso }}
+    </label>
+
+
+
+    <!--       <div class="form-group" class="col-sm-3">
+        
+        
+     <hr color="blue" size="10" />
+      <h4 class="modal-title" id="modal-basic-title">Mode de payement</h4> 
+
+      <div class="form-check" class="col-sm-6">
+        <label class="form-check-label" for="RadioEspece">
+          <input  class="form-check-input" type="radio" name="groupeModePay" id="RadioEspece"  value="RadioEspece" 
+        [checked]="especeCheked"
+            [(ngModel)]="especeCheked"
+            (change)="MajTotCompt()">
+          Espèce
+        </label>
+      </div>
+      <div class="form-check" class="col-sm-6">
+       
+        <label class="form-check-label" for="RadioCarte">
+          <input class="form-check-input" type="radio" name="groupeModePay" id="RadioCarte" value="RadioCarte"
+          [checked]="memberCheked"
+                [(ngModel)]="memberCheked"
+                (change)="mbrCardSelected()"
+                [ngModelOptions]="{ standalone: true }"
+                (click)="addMembre()"
+          >
+          Carte membre
+        </label>
+      </div>
+      <hr color="blue" size="10" />   
+
+      <div class="col-sm-10 offset-sm-7">
+        <div  class="form-check">
+          <label for="inputTot" class="form-label">
+            Total à payer : {{ Totpayement }}
+          </label>
+        </div>
+      </div>
+     <div *ngIf='memberCheked' formArrayName="membres">
+
+      <div *ngFor="let alias of membres.controls; let i = index">
+        <br />
+
+        <label for="alias-{{ i }}">Membre:</label>
+        <div class="row">
+          <div class="col-md-7">
+            <select
+              id="membres-{{ i }}"
+              class="form-select"
+              [(ngModel)]="selectedMemb"
+              [formControlName]="i"
+              (change)="ChoixMembre(selectedMemb)"
+            >
+              <option selected></option>
+              <option *ngFor="let memb of Bmemb" [value]="memb.id">
+                {{ memb.id }} {{ memb.nom }}
+              </option>
+            </select>
+          </div>
+      
+
+          <div class="col-md-5">
+            <label *ngIf="selectedMemb"  for="inputSolde" class="form-label"
+              >Solde disponible : {{ this.soldeMembre }}
+            </label>
+            <label *ngIf=" selectedMemb && this.soldeMembre >= Totpayement "  label for="inputMnt" class="form-label"
+              >Nouveau solde :  {{ this.soldeMembre - Totpayement }}
+            </label>
+          </div>
+
+
+        </div>
+   
+      </div>
+    </div>    -->
+
+    
+  </div>
+  <div class="form-check" class="col-sm-10">
+  <hr color="blue" size="10" />
+  <h4 class="modal-title" id="modal-basic-title">Mode de payement</h4>
+
+  <div class="form-check" class="col-sm-6">
+    <label class="form-check-label" for="RadioEspece">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="especeCheked"
+        id="RadioEspece"
+        [(ngModel)]="especeCheked"
+        (change)="EspeceSelected()"
+      />
+      Espèce
+    </label>
+  </div>
+  <div class="form-check" class="col-sm-6">
+    <label class="form-check-label" for="RadioCarte1">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="memberCheked"
+        id="RadioCarte1"
+        [(ngModel)]="memberCheked"
+        (change)="mbrCardSelected()"
+      />
+      Carte membre
+    </label>
+    <div *ngIf="memberCheked">
+      <select
+        *ngIf="memberCheked"
+        id="inputProduit"
+        class="form-select"
+        [(ngModel)]="selectedMemb"
+        (change)="ChoixMembre(selectedMemb)"
+      >
+        <option selected></option>
+        <option *ngFor="let memb of Bmemb" [value]="memb.id">
+          {{ memb.id }} {{ memb.nom }}
+        </option>
+      </select>
+      <div>
+        <label *ngIf="selectedMemb" for="inputSolde" class="form-label"
+          >Solde disponible : {{ this.soldeMembre | number : "1.0-1" }}
+        </label>
+        <label
+          *ngIf="selectedMemb && this.soldeMembre >= Totpayement"
+          label
+          for="inputMnt"
+          class="form-label"
+          >Nouveau solde :
+          {{ this.soldeMembre - Totpayement | number : "1.0-1" }}
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="modal-footer">
+  <button
+    type="submit"
+    [disabled]="
+      (!this.memberCheked && !this.especeCheked) ||
+      (this.memberCheked && !selectedMemb) ||
+      (selectedMemb && this.soldeMembre < Totpayement)
+    "
+    class="btn btn-primary"
+    data-bs-dismiss="modal"
+    (click)="onSubmit()"
+  >
+    Valider
+  </button>
+
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="activeModal.dismiss('Cross click')"
+  >
+    Annuler
+  </button>
+</div>

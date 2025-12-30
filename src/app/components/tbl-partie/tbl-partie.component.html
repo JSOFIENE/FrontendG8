@@ -1,0 +1,137 @@
+<main id="main" class="main" >
+    <div class="row">
+      <div class="col-md-4 ">Liste des parties
+        <div class="example-button-row">
+          <mat-accordion>
+            <!-- <mat-expansion-panel hideToggle>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  This is the expansion title
+                </mat-panel-title>
+                <mat-panel-description>
+                  This is a summary of the content
+                </mat-panel-description>
+              </mat-expansion-panel-header>
+              <p>This is the primary content of the panel.</p>
+            </mat-expansion-panel> -->
+            <mat-expansion-panel (opened)="panelOpenState = true"
+                                 (closed)="panelOpenState = false">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  Self aware panel
+                </mat-panel-title>
+                <mat-panel-description>
+                  Currently I am {{panelOpenState ? 'open' : 'closed'}}
+                </mat-panel-description>
+              </mat-expansion-panel-header>
+              <p>I'm visible because I am open</p>
+            </mat-expansion-panel> 
+          </mat-accordion> 
+        </div>
+          <div class="card">
+              <div class="card-body">
+                 
+                <table mat-table [dataSource]="Bpart" class="mat-elevation-z8 table">
+                 
+ 
+                  <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef> ID </th>
+                    <th> <button mat-button color="primary"></button></th>
+                    <td mat-cell *matCellDef="let Bpart">  {{Bpart.id}} </td>
+                    </ng-container>
+                  
+                  <ng-container matColumnDef="date_part">
+                    <th mat-header-cell *matHeaderCellDef> Date partie  </th>
+                    <td mat-cell *matCellDef="let Bpart"> {{Bpart.date_part}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="code_type">
+                    <th mat-header-cell *matHeaderCellDef> Libellé </th>
+                    <td mat-cell *matCellDef="let Bpart"> {{Bpart.libelle_tab}} </td>
+                  </ng-container> 
+
+                  <ng-container matColumnDef="tot_comp">
+                    <th mat-header-cell *matHeaderCellDef> Total compteurs </th>
+                    <td mat-cell *matCellDef="let Bpart"> {{Bpart.tot_compteur}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="tot_cons">
+                    <th mat-header-cell *matHeaderCellDef> Total consomations </th>
+                    <td mat-cell *matCellDef="let Bpart"> {{Bpart.tot_conso}} </td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="total">
+                    <th mat-header-cell *matHeaderCellDef> Total</th>
+                    <td mat-cell *matCellDef="let Bpart"> {{Bpart.tot_partie}} </td>
+                  </ng-container> 
+
+                  <ng-container matColumnDef="compteur">
+                    <th mat-header-cell *matHeaderCellDef> Compteur</th>
+                    <td mat-cell *matCellDef="let row" > <button mat-button >Afificher </button> </td>
+                  </ng-container> 
+                  <ng-container matColumnDef="expand">
+                    <th mat-header-cell *matHeaderCellDef aria-label="row actions">&nbsp;</th>
+                    <td mat-cell *matCellDef="let element">
+                      <button mat-icon-button aria-label="expand row" (click)="(panelOpenState = panelOpenState === element ? null : element); $event.stopPropagation()">
+                        <mat-icon *ngIf="panelOpenState !== element">keyboard_arrow_down</mat-icon>
+                        <mat-icon *ngIf="panelOpenState === element">keyboard_arrow_up</mat-icon>
+                      </button>
+                    </td>
+                  </ng-container>
+                        
+               
+                  
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr
+                        mat-row
+                        (click)="clickedRows.clear();clickedRows.add(row);getDetail();"
+                        [class.demo-row-is-clicked]="clickedRows.has(row)"
+                        *matRowDef="let row; columns: displayedColumns;"
+                    ></tr>
+                  </table>
+                  
+                 <!--  <div>
+                    <h3>
+                      Click Log
+                    </h3>
+                  </div>
+                  
+                  <div *ngIf="!clickedRows.size">
+                    Clicked rows will be logged here
+                  </div>
+                  
+                  <ul>
+                    <li *ngFor="let clickedRow of clickedRows">
+                      Vous avez clické sur: {{clickedRow.code_type}}
+                    </li>
+                  </ul> -->
+                  
+                  
+                
+              </div>
+           </div>
+  
+   
+      </div>
+    
+
+
+        <app-liste-compteur  ></app-liste-compteur>
+       
+         <!--  <section class="section" >
+            <p> click :{{dataSource.id}}</p>
+                 <div class="row" >
+                  <div class="col-md-6 " >Compteurs
+                  <p> Nombre de click :{{nbr}}</p>
+                  <input  id="idPartie"  type="text" formControlName="idPartie"   >
+                  </div>
+                  <div class="col-md-6 ">Consommations
+  
+                  </div>
+              </div>
+          </section> -->
+         
+        </div>
+  
+  
+  </main>

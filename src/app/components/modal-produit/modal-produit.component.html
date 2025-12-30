@@ -1,0 +1,50 @@
+<main id="main" class="main">
+    <div class="pagetitle">
+       <h1>Produits</h1>
+       <nav>
+          <ol class="breadcrumb">
+             <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+             <li class="breadcrumb-item">Données</li>
+             <li class="breadcrumb-item active">Gestion des produits</li>
+          </ol>
+       </nav>
+    </div>
+    <form [formGroup]="produitForm" (ngSubmit)="onSubmit()">
+    <section class="section">
+       <div class="row">
+          <div class="col-lg-6">
+             <div class="card">
+                <div class="card-body">
+                  
+                      <div class="row mb-3">
+                         <label for="inputEmail3" class="col-sm-2 col-form-label">Désignation</label>
+                         <div class="col-sm-10"> 
+                            <input type="text" class="form-control" id="inputDesPprd"   formControlName="name"
+                            ></div>
+                      </div>
+                      <div class="row mb-3">
+                         <label for="inputEmail3" class="col-sm-2 col-form-label">Prix</label>
+                         <div class="col-sm-10">
+                             <input type="double" class="form-control" id="inputPrixPrd"   formControlName="pu" ></div>
+                      </div>
+                      <div class="row mb-3">
+                         <label for="inputPassword3" class="col-sm-2 col-form-label">Quantité</label>
+                         <div class="col-sm-10">
+                             <input type="number" class="form-control" id="inputQtePrd" formControlName="qtestock" ></div>
+                      </div>
+                      
+                         <div class="col-sm-10 offset-sm-2">
+                            <div class="form-check"> <input class="form-check-input" type="checkbox" id="gridCheck1"> <label class="form-check-label" for="gridCheck1"> Example checkbox </label></div>
+                         </div>
+                      </div> 
+                      <div class="text-center" > 
+                         <button type="submit" [disabled]="!produitForm.valid"  class="btn btn-primary" (click)="AjouterProduit()">Valider</button>
+                         
+                         <button type="reset" class="btn btn-secondary" (click)="effacer()">Effacer</button></div>
+                </div>
+             </div>
+           
+       </div>
+    </section>
+   </form>
+ </main>

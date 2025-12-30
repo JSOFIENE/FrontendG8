@@ -1,0 +1,164 @@
+<section class="section">
+  <div class="row">
+    <div class="col-lg-10">
+      <div class="card">
+        <div class="card-body">
+          <div style="width: 1100px; border: 3px solid rgb(3, 1, 1)">
+            <table class="table align-middle mb-0 bg-white table-hove">
+              <thead class="bg-light">
+                <tr>
+                  <th style="text-align: center" scope="col">Date</th>
+                  <th style="text-align: center" scope="col">Libellé</th>
+                  <th style="text-align: center" scope="col">Compteur</th>
+                  <th style="text-align: center" scope="col">Consomation</th>
+                  <th style="text-align: center" scope="col">Total</th>
+                </tr>
+              </thead>
+
+              <tbody *ngFor="let p of parentData">
+                <tr
+                  (click)="
+                    AfficherComptPart(p.id);
+                    AfficherConsPart(p.id);
+                    selectedPartie = p;
+                    afficherDetail = true;
+                    libelleTab = p.libelle_tab;
+                    v_codebox = p.codebox
+                  "
+                >
+                  <td style="text-align: center">{{ p.date_part }}</td>
+                  <td style="font-weight: bold">
+                    {{ p.libelle_tab }}    {{ p.alertemontant }}
+
+                    <i *ngIf="p.alertemontant > 0" class="ri-alarm-line"></i>
+                    <i *ngIf="p.entrainement == 1" class="bx bx-run"></i>
+                  </td>
+                  <td style="text-align: center; align-items: center">
+                    {{ p.tot_compteur | number : "1.1-1" }}
+                    <div class="col-lg-10">
+                      <button
+                        id="Lancer"
+                        type="button"
+                        class="btn btn-success"
+                        *ngIf="
+                          p.test_comp != 1 &&
+                          p.type_part != 'PlayStation' &&
+                          p.codebox == 0
+                        "
+                        (click)="
+                          AjouterCompteur(p.id, p.code_type, p.entrainement,p.tv_table)
+                        "
+                      >
+                        Relancer compteur
+                      </button>
+
+                      <button
+                        id="Lancer"
+                        type="button"
+                        class="btn btn-success"
+                        *ngIf="p.test_comp != 1 && p.type_part == 'PlayStation'"
+                        (click)="AjouterCompteurP(p.id, p.code_type)"
+                      >
+                        Relancer partie PS
+                      </button>
+                      <button
+                        id="Arrter"
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="{{ this.BTotCompt }}"
+                        *ngIf="p.test_comp == 1 && p.type_part != 'PlayStation'"
+                        (click)="ArrterCompteur(p.id)"
+                        (mouseenter)="AfficherTotComptB(p.id)"
+                      >
+                        Arreter/relancer compteur :
+                        <app-timer *ngIf="p.test_comp == 1" [codepart]="p.id">
+                        </app-timer>
+                      </button>
+
+                      <button
+                        id="Arrter"
+                        type="button"
+                        class="btn btn-danger"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        title="{{ this.BTotCompt }}"
+                        *ngIf="p.test_comp == 1 && p.type_part == 'PlayStation'"
+                        (click)="ArrterCompteurP(p.id)"
+                        (mouseenter)="AfficherTotComptP(p.id)"
+                      >
+                        Arreter compteur
+                      </button>
+                    </div>
+                  </td>
+
+                  <td style="text-align: center; align-items: center">
+                    {{ p.tot_conso | number : "1.1-1" }}
+                    <div
+                      style="text-align: center; align-items: center"
+                      class="col-lg-10"
+                    >
+                      <button
+                        class="btn btn-secondary"
+                        (click)="openModalConso(p.id, p.libelle_tab)"
+                      >
+                        Consomation
+                      </button>
+                    </div>
+                  </td>
+                  <td style="text-align: center; font-weight: bold">
+                    {{ p.tot_partie | number : "1.1-1" }}
+                    <div class="col-lg-10">
+                      <button
+                        class="btn btn-danger"
+                        *ngIf="p.test_comp != 1"
+                        (click)="
+                          openModalPayement(p.id, p.type_part, p.tot_partie)
+                        "
+                      >
+                        Clôturer
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="row">
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-body" >
+          <h5 class="card-title">
+            Liste des compteurs : {{ this.libelleTab }}
+          </h5>
+          <app-liste-compteur
+            *ngIf="parentData?.length != 0 && this.afficherDetail == true"
+            [listecompt]="listecomptpart"
+          ></app-liste-compteur>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">
+            Liste des consomations : {{ this.libelleTab }}
+          </h5>
+          <app-liste-consomation
+            *ngIf="parentData?.length != 0 && this.afficherDetail == true"
+            [listecons]="listeconspart"
+            [libelle]="selectedPartie"
+          ></app-liste-consomation>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

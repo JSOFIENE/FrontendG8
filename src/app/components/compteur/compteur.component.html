@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Count Up Timer in JavaScript</title>
+  </head>
+  <body>
+    <div id="timer">
+    
+     <span id="minutes" >{{timeRight}}</span>:<span id="seconds">{{timeLeft}}</span> 
+    </div>
+    <div id="control">
+ 
+       <button id="startbtn" class="btn btn-primary" *ngIf="!started"   (click)='startTimer()'>Lancer</button>
+      <button id="pausebtn" class="btn btn-primary" *ngIf="started" (click)='pauseTimer()'>Arreter</button> 
+      <!-- <button id="resetbtn" class="btn btn-primary" *ngIf="!started" (click)="nouveauCompteur()">Réinitialiser</button> -->
+    </div>
+  </body>
+</html>

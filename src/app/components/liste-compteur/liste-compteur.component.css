@@ -1,0 +1,13 @@
+table {
+    width: 200%;
+  }
+  
+
+  .mat-mdc-row:hover .mat-mdc-cell {
+    border-color: currentColor;
+  }
+  
+  .demo-row-is-clicked {
+    font-weight: bold;
+  }
+  

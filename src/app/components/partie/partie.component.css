@@ -1,0 +1,21 @@
+#timer{
+	font-size: 100px;
+	font-weight: bold;
+}
+#control>#startbtn{
+	background-color:green;
+	color:white;
+}
+#control>#pausebtn{
+	background-color:red;
+	color:white;
+}
+#control>#resumebtn{
+	background-color:orange;
+	color:white;
+}
+#control>#resetbtn{
+    background-color:blue;
+	
+	color:white;
+}

@@ -1,0 +1,92 @@
+<p>forme-stock works!</p>
+<main id="main" class="main">
+    <form [formGroup]="consomationForm">
+        <div class="container">
+            <div class="pagetitle">
+                <h1>Alimentation stock</h1>
+                <nav>
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+                        <li class="breadcrumb-item">Transaction</li>
+                        <li class="breadcrumb-item active">Gestion de Stock</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+
+        <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="Newmvts">
+            <i class="bi bi-check-circle me-1"></i> Enregistrement effectué avec succes.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                
+                                <div class="col-md-12">
+                                    <label for="inputProduit" class="form-label">
+                                        Produit
+                                        <select
+                                            id="inputProduit"
+                                            class="form-select"
+                                            [(ngModel)]="selectedPrd"
+                                            formControlName="id_name_prd"
+                                            (change)="ChoixProduit(selectedPrd)"
+                                        >
+                                            <option selected></option>
+                                            <option *ngFor="let prd of Bprd" [value]="prd.id">
+                                                {{ prd.name }}
+                                            </option>
+                                        </select>
+                                    </label>
+                                </div>
+
+                                <br />
+
+                                <label *ngIf="selectedPrd" for="inputqte" class="form-label">
+                                    Quantité disponible en stock : {{ prdSelected?.qtestock }}
+                                </label>
+
+                                <div class="col-md-6" *ngIf="selectedPrd && prdSelected?.qtestock >= 0">
+
+                                    <label for="inputQte" class="form-label">
+                                        Quantité à ajouter
+                                        <input
+                                            type="number"
+                                            size="5"
+                                            class="form-control"
+                                            id="inputQte"
+                                            formControlName="qte_cons"
+                                        />
+                                    </label>
+
+                                    <div class="text-center">
+                                        <button
+                                            [disabled]="!consomationForm.valid"
+                                            class="btn btn-primary"
+                                            (click)="valider()"
+                                        >
+                                            Valider
+                                        </button>
+
+                                        <div class="space" style="width: 10px; height: auto; display: inline-block"></div>
+
+                                        <button type="reset" class="btn btn-secondary" (click)="effacer()">
+                                            Effacer
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+</main>

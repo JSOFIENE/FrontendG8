@@ -1,0 +1,157 @@
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Membres</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item">Consultation</li>
+        <li class="breadcrumb-item active">Liste des membres</li>
+      </ol>
+    </nav>
+  </div>
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <input
+              class="form-control mt-2 mb-2"
+              type="text"
+              [(ngModel)]="searchText"
+              (input)="Search()"
+              placeholder="Recherche"
+            />
+            <table
+              class="table table-hover table-striped table-bordered table-sm"
+              cellspacing="0"
+              width="100%"
+            >
+              <thead>
+                <tr>
+                  <th scope="col">Code</th>
+                  <th scope="col">Nom</th>
+                  <th scope="col">Téléphone</th>
+                  <th scope="col">Recharge</th>
+                  <th scope="col">Bonus</th>
+                  <th scope="col">Solde</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody *ngFor="let p of Bmemb">
+                <tr>
+                  <th scope="row">{{ p.id }}</th>
+                  <td>{{ p.nom }}</td>
+                  <td>{{ p.tel }}</td>
+                  <td>{{ p.recharge | number : "1.0-1" }}</td>
+                  <td>{{ p.bonus | number : "1.0-1" }}</td>
+                  <td>{{ p.solde | number : "1.0-1" }}</td>
+                  <td>
+                    <button
+                      class="btn btn-secondary"
+                      (click)="openModalRecharge(p)"
+                    >
+                      Recharge
+                    </button>
+                    <div
+                      class="space"
+                      style="width: 50px; height: auto; display: inline-block"
+                    ></div>
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      data-bs-toggle="modal"
+                      data-bs-target="#basicModal"
+                      (click)="AfficherLigneMembre(p)"
+                    >
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <div
+                      class="space"
+                      style="width: 10px; height: auto; display: inline-block"
+                    ></div>
+
+                    <button
+                      class="btn btn-danger"
+                      (click)="SupprimerLigneMembre(p.id)"
+                    >
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
+
+                  <div class="modal fade" id="basicModal" tabindex="-1">
+                    <div class="modal-dialog">
+                      <div class="modal-content">
+                        <div class="modal-header">
+                          <h5 class="modal-title">Modification Membre</h5>
+
+                          <button
+                            type="button"
+                            #closebutton
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close"
+                          ></button>
+                        </div>
+                        <div class="modal-body">
+                          <form
+                            [formGroup]="membreForm"
+                            (ngSubmit)="onSubmit()"
+                          >
+                            <div class="row mb-3">
+                              <label for="input" class="col-sm-2 col-form-labe1"
+                                >Nom</label
+                              >
+                              <div class="col-sm-10">
+                                <input
+                                  type="text"
+                                  class="form-control"
+                                  id="inputNomMembre"
+                                  formControlName="nom"
+                                />
+                              </div>
+                            </div>
+                            <div class="row mb-3">
+                              <label for="input" class="col-sm-2 col-form-label"
+                                >Tél :</label
+                              >
+                              <div class="col-sm-10">
+                                <input
+                                  type="double"
+                                  class="form-control"
+                                  id="inputTelMembe"
+                                  formControlName="tel"
+                                />
+                              </div>
+                            </div>
+                          </form>
+                        </div>
+
+                        <div class="modal-footer">
+                          <button
+                            type="button"
+                            class="btn btn-primary"
+                            (click)="ModifierLigneMembre()"
+                            data-bs-dismiss="modal"
+                          >
+                            Valider
+                          </button>
+                          <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal"
+                          >
+                            Annuler
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

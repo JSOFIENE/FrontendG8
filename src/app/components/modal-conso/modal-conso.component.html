@@ -1,0 +1,74 @@
+
+<form [formGroup]="consomationForm" (ngSubmit)="onSubmit()">
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Ajout Consomation : {{this.libelle_tab}} </h4>
+   
+    <button
+    type="button"
+    class="btn-close close pull-right"
+    aria-label="Close"
+    (click)="activeModal.dismiss('Cross click')"
+  >
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+
+  </div>
+  
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-12">
+       
+        <label for="inputProduit" class="form-label"
+          >Produit
+          <select
+            id="inputProduit"
+            class="form-select"
+            [(ngModel)]="selectedPrd"
+            formControlName="id_name_prd"
+            (change)="ChoixProduit(selectedPrd)"
+          >
+            <option selected></option>
+            <option *ngFor="let prd of Bprd" [value]="prd.id">
+              {{ prd.name }}  : {{ prd.pu }} DT
+            </option>
+           
+          </select>
+    
+        </label>
+      </div>
+     
+      <br>
+      <label *ngIf="this.selectedPrd " for="inputqte" class="form-label"
+      
+        >Quantité en stock: {{ this.prdSelected.qtestock }}
+      </label>
+      <div class="col-md-3" *ngIf="this.selectedPrd && this.prdSelected.qtestock>0 ">
+        <label for="inputQte" class="form-label"
+          >Quantité
+          <input  
+          
+            type="number"
+            size="5"
+            class="form-control"
+            id="inputQte"
+            formControlName="qte_cons"
+          />
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      type="submit"
+      [disabled]="!consomationForm.valid "
+      class="btn btn-primary"
+      data-bs-dismiss="modal"
+    >
+      Valider
+    </button>
+
+    <button type="button" class="btn btn-secondary" (click)="activeModal.dismiss('Cross click')">Annuler
+     
+    </button>
+  </div>
+</form>

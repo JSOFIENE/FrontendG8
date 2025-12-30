@@ -1,0 +1,163 @@
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Produits</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item">Consultation</li>
+        <li class="breadcrumb-item active">Liste des produits</li>
+      </ol>
+    </nav>
+  </div>
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <input
+              class="form-control mt-2 mb-2"
+              type="text"
+              [(ngModel)]="searchText"
+              (input)="Search()"
+              placeholder="Recherche"
+            />
+            <table
+              class="table table-hover table-striped table-bordered table-sm"
+            >
+              <thead>
+                <tr>
+                 <!--  <th scope="col">Code</th> -->
+                  <th scope="col">Désignation</th>
+                  <th scope="col">Prix</th>
+                  <th scope="col">Quantité</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody *ngFor="let p of Bproduit">
+                <tr>
+                 <!--  <th scope="row">{{ p.id }}</th> -->
+                  <td>{{ p.name }}</td>
+                  <td>{{ p.pu }}</td>
+                  <td>{{ p.qtestock }}</td>
+
+                  <td>
+                    <button
+                      type="button"
+                      class="btn btn-primary"
+                      data-bs-toggle="modal"
+                      data-bs-target="#basicModal"
+                      (click)="AfficherLigneProduit(p)"
+                    >
+                      <i class="bi bi-pencil-square"></i>
+                    </button>
+                    <div
+                      class="space"
+                      style="width: 10px; height: auto; display: inline-block"
+                    ></div>
+
+                    <button
+                      class="btn btn-danger"
+                      (click)="SupprimerLigneProduit(p.id)"
+                    >
+                      <i class="bi bi-trash-fill"></i>
+                    </button>
+                  </td>
+
+                  
+                    <div class="modal fade" id="basicModal" tabindex="-1">
+                      <div class="modal-dialog">
+                        <div class="modal-content">
+                          <div class="modal-header">
+                            <h5 class="modal-title">Modification Produit</h5>
+
+                            <button
+                              type="button"
+                              class="btn-close"
+                              data-bs-dismiss="modal"
+                              aria-label="Close"
+                            ></button>
+                          </div>
+                          <div class="modal-body">
+                            <form
+                              [formGroup]="produitForm"
+                              (ngSubmit)="onSubmit()"
+                            >
+                              <div class="row mb-3">
+                                <label
+                                  for="input"
+                                  class="col-sm-3 col-form-labe1"
+                                  >Désignation</label
+                                >
+                                <div class="col-sm-8">
+                                  <input
+                                    type="text"
+                                    class="form-control"
+                                    id="inputDesPprd"
+                                    formControlName="name"
+                                  />
+                                </div>
+                              </div>
+                              <div class="row mb-3">
+                                <label
+                                  for="input"
+                                  class="col-sm-3 col-form-label"
+                                  >Prix</label
+                                >
+                                <div class="col-sm-8">
+                                  <input
+                                    type="double"
+                                    class="form-control"
+                                    id="inputPrixPrd"
+                                    formControlName="pu"
+                                  />
+                                </div>
+                              </div>
+                              <!-- <div class="row mb-3">
+                                <label
+                                  for="input"
+                                  class="col-sm-3 col-form-label"
+                                  >Quantité</label
+                                >
+                                <div class="col-sm-8">
+                                  <input
+                                    type="number"
+                                    class="form-control"
+                                    id="inputQtePrd"
+                                    formControlName="qtestock"
+                                  />
+                                </div>
+                              </div> -->
+                            </form>
+                          </div>
+
+                          <div class="modal-footer">
+                            <button
+                              type="button"
+                              class="btn btn-primary"
+                              (click)="ModifierLigneProduit()"
+                              data-bs-dismiss="modal"
+                            >
+                              Valider
+                            </button>
+
+                            <button
+                              type="button"
+                              class="btn btn-secondary"
+                              data-bs-dismiss="modal"
+                            >
+                              Annuler
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                 
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

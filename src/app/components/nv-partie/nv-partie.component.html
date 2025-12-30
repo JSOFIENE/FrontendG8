@@ -1,0 +1,65 @@
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Nouvelle Partie</h1>
+  </div>
+
+  <ng-template #alertContainer></ng-template>
+
+  <div class="row">
+    <div class="col-5">
+      <div class="card">
+        <div class="card-body">
+          <div
+            style="text-align: center; align-items: center"
+            class="col-lg-10"
+          >
+            <button
+              class="btn btn-secondary;ri ri-billiards-fill"
+              (click)="openModalNvPartie('Billard')"
+            >
+              Choix Billard
+            </button>
+<!--
+            <div
+              class="space"
+              style="width: 100px; height: auto; display: inline-block"
+            ></div>
+
+            <button
+              class="btn btn-secondary;ri ri-playstation-fill"
+              (click)="openModalNvPartie('PlayStation')"
+            >
+              PS
+            </button>-->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 
+    <div class="col-12">
+      <button
+        class="btn btn-secondary;ri ri-restart-line"
+        (click)="refresh()"
+        type="button"
+      > Actualiser
+      </button>
+    </div>
+
+  <section class="section">
+    <div class="row">
+      <div class="card">
+        <h5 class="card-title">Liste des parties</h5>
+
+        <app-tbl-partieb
+          *ngIf="ListepartEtat"
+          [parentData]="ListepartEtat"
+          (parentDataChange)="AfficherPartiesEtat($event)"
+        >
+          Liste des parties</app-tbl-partieb
+        >
+      </div>
+    </div>
+  </section>
+</main>

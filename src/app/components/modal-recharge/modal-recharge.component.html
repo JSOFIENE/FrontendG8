@@ -1,0 +1,75 @@
+
+
+<div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">
+      Recharge Membre: {{ Membre.id }}  {{ Membre.nom }}
+    </h4>
+  
+    <button
+      type="button"
+      class="btn-close close pull-right"
+      aria-label="Close"
+      (click)="activeModal.dismiss('Cross click')"
+    >
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  
+  <div class="modal-body">
+
+    <div class="col-md-9">
+    <label  for="inputSolde" class="form-label">Solde disponible : {{ Membre.solde | number : "1.0-1" }}
+    
+    </label>
+  </div>
+
+  <div class="col-md-9">
+    <label for="inputRecharge" class="form-label"
+          >Montant recharge
+          <input 
+          
+            type="number"
+            size="3"
+            class="form-control"
+            id="inputRecharge"
+            [(ngModel)]="this.MntRecharge"
+            (change)="MajNouvSolde()"
+            
+          />
+
+          
+        </label>
+      </div>
+
+      <div class="col-md-9">
+        
+        <label  for="inputNouvSolde" class="form-label">Bonus ({{this.TauxBonus *100 }}%): {{ this.MntBonus  | number : "1.0-1" }} 
+        </label>
+      </div>
+        <div class="col-md-9">
+        <label  for="inputNouvSolde" class="form-label">Nouveau Solde : {{ this.NouveauSolde  | number : "1.0-1" }} 
+        </label>
+      </div>
+  </div>
+  
+  <div class="modal-footer">
+    <button
+      type="submit"
+      [disabled]=" this.NouveauSolde <= Membre.solde || this.MntRecharge <this.MntMinRecharge  ||  this.MntRecharge==null "
+   
+      class="btn btn-primary"
+      data-bs-dismiss="modal"
+      (click)="onSubmit()"
+    >
+      Valider
+    </button>
+  
+    <button
+      type="button"
+      class="btn btn-secondary"
+      (click)="activeModal.dismiss('Cross click')"
+    >
+      Annuler
+    </button>
+  </div>
+  

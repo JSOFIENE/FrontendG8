@@ -1,0 +1,81 @@
+<main id="main" class="main">
+   <div class="pagetitle">
+     <h1>Produits</h1>
+     <nav>
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+         <li class="breadcrumb-item">Données</li>
+         <li class="breadcrumb-item active">Gestion des produits</li>
+       </ol>
+     </nav>
+   </div>
+   <div class="alert alert-success alert-dismissible fade show" role="alert" *ngIf="this.prd"> 
+    <i class="bi bi-check-circle me-1"></i> Enregistrement effectué avec succes.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+     <div class="col-lg-6">
+       <div class="card">
+         <div class="card-body">
+           <form class="row g-3" [formGroup]="produitForm" (ngSubmit)="onSubmit()">
+             <b></b>
+             <b></b>
+             <div class="col-md-12">
+               <div class="form-floating">
+               
+                 <input
+                   type="text"
+                   class="form-control"
+                   id="floatingName"
+                   placeholder="Name"
+                   formControlName="name"
+                 />
+                 <label for="floatingName">Désignation</label>
+               </div>
+             </div>
+             <br>
+             <div class="col-md-6">
+               <div class="form-floating">
+                 <input 
+                 type="number" 
+                 class="form-control"
+                  id="inputPrix" 
+                   placeholder="Prix unitaire"  
+                   formControlName="pu" />
+                   <label for="floatingName">Prix unitaire</label>
+                 </div>
+               </div>
+             <br>
+
+<!--              <div class="col-md-6">
+               <div class="form-floating">
+                 <input 
+                  type="number" 
+                  class="form-control" 
+                  id="inputqte"  
+                  placeholder="Quantité"  
+                  formControlName="qtestock" />
+                  <label for="floatingName">Quantité</label>
+                </div>
+              </div> -->
+
+ 
+             <div class="text-center">
+               <button type="submit" [disabled]="!produitForm.valid" class="btn btn-primary" (click)="AjouterProduit()">Valider</button>
+               <div
+                class="space"
+                style="width: 10px; height: auto; display: inline-block">
+               </div>
+               <button
+                 type="reset"
+                 class="btn btn-secondary"
+                 (click)="effacer()"
+               >
+                 Effacer
+               </button>
+             </div>
+           </form>
+         </div>
+       </div>
+     </div>
+ </main>
+ 

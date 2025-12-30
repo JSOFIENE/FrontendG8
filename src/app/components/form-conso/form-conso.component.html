@@ -1,0 +1,95 @@
+<main id="main" class="main">
+  <form [formGroup]="consomationForm" >
+    <div class="container">
+      <div class="pagetitle">
+        <h1>Consomation</h1>
+        <nav>
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+            <li class="breadcrumb-item">Transaction</li>
+            <li class="breadcrumb-item active">Gestion de consomations</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    
+    <div class="row">
+      <div class="col-md-8">
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12">
+                  <label for="inputProduit" class="form-label"
+                    >Produit
+                    <select
+                      id="inputProduit"
+                      class="form-select"
+                      [(ngModel)]="selectedPrd"
+                      formControlName="id_name_prd"
+                      (change)="ChoixProduit(selectedPrd)"
+                    >
+                      <option selected></option>
+                      <option *ngFor="let prd of Bprd" [value]="prd.id">
+                        {{ prd.name }}
+                      </option>
+                    </select>
+                  
+                  </label>
+                </div>
+
+                <br />
+                <label
+                  *ngIf="this.selectedPrd"
+                  for="inputqte"
+                  class="form-label"
+                  >Quantité en stock: {{ this.prdSelected.qtestock }}
+                </label>
+                <div
+                  class="col-md-6"
+                  *ngIf="this.selectedPrd && this.prdSelected.qtestock > 0"
+                >
+                  <label for="inputQte" class="form-label"
+                    >Quantité
+                    <input
+                      type="number"
+                      size="5"
+                      class="form-control"
+                      id="inputQte"
+                      formControlName="qte_cons"
+                    />
+                  </label>
+
+                 
+                  <div class="text-center">
+                    <button
+                      
+                      [disabled]="!consomationForm.valid"
+                      class="btn btn-primary"
+                      data-bs-dismiss="modal"
+                      (click)="valider()"
+                    >
+                      Ajouter
+                    </button>
+                    <div
+                      class="space"
+                      style="width: 10px; height: auto; display: inline-block"
+                    ></div>
+                    <button type="reset" class="btn btn-secondary" (click)="effacer()">
+                      Effacer
+                    </button>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <app-liste-consomation [listecons]="listecons"></app-liste-consomation>
+      </div>
+    </div>
+  </form>
+</main>

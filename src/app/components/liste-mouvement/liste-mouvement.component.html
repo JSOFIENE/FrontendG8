@@ -1,0 +1,187 @@
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Mouvement caisse</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+        <li class="breadcrumb-item">Consultation</li>
+        <li class="breadcrumb-item active">Liste des Mouvements</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="col-6" [formGroup]="mvtForm">
+              <div>
+                Choix membre :
+                <span style="margin-left: 20px;"></span>
+                <input
+                  id="idliste"
+                  list="listeBmemb"
+                  name="listeBmemb"
+                  placeholder="Membre"
+                  (change)="onOptionsSelected()"
+                  formControlName="idM"
+                  style="width: 100px"
+                />
+                <datalist id="listeBmemb">
+                  <option
+                    *ngFor="let memb of Bmemb"
+                    [value]="memb.id"
+                    [label]="memb.nom"
+                  >
+                    {{ memb.nom }}
+                  </option>
+                </datalist>
+                <label
+                  *ngIf="this.membSelected"
+                  for="inputNom"
+                  class="form-label"
+                  style="font-size: 20px"
+                >
+                  {{ this.nomMembre }}
+                </label>
+              </div>
+              
+            <br>
+                <div class="input-group">
+                  Date session entre :
+                  <span style="margin-left: 20px;"></span>
+                <input
+                  type="date"
+                  class="form-control"
+                  name="dp1"
+                  formControlName="dateD"
+                  (change)="refresh()"
+                
+                />
+                <span style="margin-left: 20px;"></span>
+                <input
+                  type="date"
+                  class="form-control"
+                  [(ngModel)]="model2"
+                  name="dp2"
+                  formControlName="dateF"
+                  (change)="refresh()"
+                  
+                />
+
+                <!--    <button class="bx bx-refresh" (click)="refresh()" type="button">Actualiser</button> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <input
+              class="form-control mt-2 mb-2"
+              type="text"
+              [(ngModel)]="searchText"
+              (input)="Search()"
+              placeholder="Recherche"
+            />
+
+            <table
+              class="table table-hover table-striped table-bordered table-sm"
+            >
+              <thead>
+                <tr>
+                  
+                  <th scope="col" >Date session 
+                    <div
+                    class="space"
+                    style="width: 10px; display:inline-block"
+                  ></div>
+                    <button 
+                    id="Lancer"
+                    type="button"
+                    class="btn btn-outline-light bx bx-sort-alt-2"
+                    (click)="sortBy('date_session',this.orderby)">
+                  
+                </button>
+                  </th>
+                  <th scope="col" >Date opération
+                    <div
+                    class="space"
+                    style="width: 10px; display:inline-block"
+                  ></div>
+                    <button 
+                    id="Lancer"
+                    type="button"
+                    class="btn btn-outline-light bx bx-sort-alt-2"
+                    (click)="sortBy('date_oper',this.orderby)">
+                  
+                </button>
+                  </th>
+                  <th scope="col" >Nature
+                    <div
+                    class="space"
+                    style="width: 10px; display:inline-block"
+                  ></div>
+                    <button 
+                    id="Lancer"
+                    type="button"
+                    class="btn btn-outline-light bx bx-sort-alt-2"
+                    (click)="sortBy('nature',this.orderby)">
+                  
+                </button>
+                  </th>
+                  <th scope="col" >Code Membre
+                    <div
+                    class="space"
+                    style="width: 10px; display:inline-block"
+                  ></div>
+                    <button 
+                    id="Lancer"
+                    type="button"
+                    class="btn btn-outline-light bx bx-sort-alt-2"
+                    (click)="sortBy('code_membre',this.orderby)">
+                  
+                </button>
+                  </th>
+                  <th scope="col" >Montant
+                    <div
+                    class="space"
+                    style="width: 10px; display:inline-block"
+                  ></div>
+                    <button 
+                    id="Lancer"
+                    type="button"
+                    class="btn btn-outline-light bx bx-sort-alt-2"
+                    (click)="sortBy('montant',this.orderby)">
+                  
+                </button>
+               
+                  </th>
+                </tr>
+              </thead>
+              <tbody *ngFor="let p of Bmvt">
+                <tr>
+                  <th scope="row">
+                    {{ p.date_session | date : "dd/MM/yyyy" }}
+                  </th>
+                  <td>{{ p.date_oper }}</td>
+                  <td>{{ p.nature }}</td>
+                  <td>{{ p.code_membre }}</td>
+                  <td style="text-align: right">{{ p.montant }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div></div>
+</main>

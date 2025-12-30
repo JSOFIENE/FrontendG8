@@ -1,0 +1,292 @@
+<div class="modal-header">
+  <h4 class="modal-title" id="modal-basic-title">Payement {{ type }}</h4>
+
+  <button
+    type="button"
+    class="btn-close close pull-right"
+    aria-label="Close"
+    (click)="activeModal.dismiss('Cross click')"
+  >
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+
+<div class="modal-body">
+  <hr color="blue" size="10" />
+  <h4 class="modal-title" id="modal-basic-title">
+    Montant à payer: {{ this.montant }}
+  </h4>
+
+  <div *ngIf="type == 'Billard' || type == 'PlayStation'" class="row">
+    <hr color="blue" size="10" />
+
+    <div class="form-check" class="col-sm-3">
+      <label class="form-check-label">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="groupeMontant"
+          id=" RadioTot"
+          checked="1"
+          (click)="MontantSelected(montant, 'Total')"
+          [disabled]="this.DemiTcheked == 1"
+          
+        />
+        Total : {{ this.montant }}
+      </label>
+    </div>
+
+    <div class="form-check" class="col-sm-4">
+      <label class="form-check-label">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="groupeMontant"
+          id=" RadioCompt"
+          [disabled]="montantCompt == 0 ||  this.DemiTcheked == 1 "
+          (click)="MontantSelected(montantCompt, 'Compteur')"
+        />
+        Compteur : {{ montantCompt }}
+      </label>
+    </div>
+
+    <div class="form-check" class="col-sm-5">
+      <label class="form-check-label">
+        <input
+          class="form-check-input"
+          type="radio"
+          name="groupeMontant"
+          id=" RadioCons"
+          [disabled]="montantCons == 0 || this.DemiTcheked == 1"
+          (click)="MontantSelected(montantCons, 'Consomation')"
+        />
+        Consomation : {{ montantCons }}
+      </label>
+    </div>
+  </div>
+
+  <hr color="blue" size="10" />
+  <h4 class="modal-title" id="modal-basic-title">Mode de payement</h4>
+
+  <div class="form-check" class="col-sm-4">
+    <label class="form-check-label">
+      <input
+      [disabled]="this.DemiTcheked == 1"
+        class="form-check-input"
+        type="radio"
+        name="groupeMode"
+        id="RadioEspece"
+        (change)="EspeceSelected()"
+      />
+      Espèce
+    </label>
+  </div>
+  <br />
+  <div class="form-check" class="col-sm-4">
+    <label class="form-check-label">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="groupeMode"
+        id="RadioCarte"
+        (change)="mbrCardSelected()"
+      />
+      Carte membre
+    </label>
+    <br />
+    <div *ngIf="memberCheked" >
+ 
+      <input
+        id="idliste"
+        list="listeBmemb"
+        name="listeBmemb"
+        placeholder="Membre"
+        (keyup)="onOptionsSelected()"
+        [(ngModel)]="idMemb"
+        style="width: 100px"
+      />
+      <datalist id="listeBmemb">
+        <option *ngFor="let memb of Bmemb" [value]="memb.id" [label]="memb.nom">
+          {{ memb.nom }}
+        </option>
+      </datalist>
+
+
+
+      <div >
+        <label  
+          *ngIf="this.membSelected"
+          for="inputNom"
+          class="form-label"
+          style="font-size: 20px"
+          >Nom : {{ this.nomMembre }}
+        </label>
+  <br>
+        <label
+          *ngIf="this.membSelected && this.typeMembre != 'A'"
+          for="inputSolde"
+          class="form-label"
+          >Solde: {{ this.soldeMembre | number : "1.0-1" }}
+        </label>
+   
+        <div
+          class="col-lg-7"
+          *ngIf="
+            this.membSelected &&
+            this.idMembre != 0 &&
+            (this.soldeMembre < montant ||
+              this.rechargeMembre < this.montantCons||
+              this.rechargeMembre < montant && this.Entrainement==true||
+              this.rechargeMembre < montant && this.tv_table == true) &&
+            this.typeMembre != 'A' 
+          "
+        >
+          <button
+            class="btn btn-secondary"
+            (click)="openModalRecharge(this.membSelected)"
+          >
+            Recharge
+          </button>
+        </div>
+
+        <label
+          *ngIf="
+            this.membSelected &&
+            this.soldeMembre >= montant &&
+            this.typeMembre != 'A'
+          "
+          label
+          for="inputMnt"
+          class="form-label"
+          >Nouveau solde : {{ this.soldeMembre - montant | number : "1.0-1" }}
+        </label>
+      </div>
+    </div>
+
+    <div 
+    
+    *ngIf="memberCheked && ( this.type == 'Compteur' || this.montant==this.montantCompt)"
+  >
+    <label class="form-check-label" for="gridCheck1">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        id="gridCheck1"
+        name="demi"
+        [disabled]="montantCons > 0 "
+        [ngModel]="DemiTcheked"
+        (change)="DemiTSelected()"
+      />
+      50 %</label
+    >
+  </div>
+
+    <div *ngIf="memberCheked && DemiTcheked">
+      <br />
+      <input
+        id="idliste2"
+        list="listeBmemb2"
+        name="listeBmemb2"
+        placeholder="Membre"
+        (keyup)="onOptionsSelected2()"
+        [(ngModel)]="idMemb2"
+        style="width: 100px"
+      />
+      <datalist id="listeBmemb2">
+        <option
+          *ngFor="let memb2 of Bmemb"
+          [value]="memb2.id"
+          [label]="memb2.nom"
+        >
+          {{ memb2.nom }}
+        </option>
+      </datalist>
+
+      <div>
+        <br />
+        <label
+          *ngIf="this.membSelected2"
+          for="inputNom2"
+          class="form-label"
+          style="font-size: 20px"
+          >Nom : {{ this.nomMembre2 }}
+        </label>
+        <br />
+        <label
+          *ngIf="
+            this.membSelected2 && this.idMembre2 != 0 && this.typeMembre2 != 'A'
+          "
+          for="inputSolde2"
+          class="form-label"
+          >Solde: {{ this.soldeMembre2 | number : "1.0-1" }}
+        </label>
+        <br />
+        <div
+          class="col-lg-7"
+          *ngIf="
+            this.membSelected2 &&
+            this.idMembre2 != 0 &&
+            (this.soldeMembre2 < montant ||
+              this.rechargeMembre2 < this.montantCons) &&
+            this.typeMembre2 != 'A'
+          "
+        >
+          <button
+            class="btn btn-secondary"
+            (click)="openModalRecharge2(this.membSelected2)"
+          >
+            Recharge
+          </button>
+        </div>
+        <br />
+        <label
+          *ngIf="
+            this.membSelected2 &&
+            this.soldeMembre2 >= montant &&
+            this.typeMembre2 != 'A'
+          "
+          label
+          for="inputMnt2"
+          class="form-label"
+          >Nouveau solde : {{ this.soldeMembre2 - montant | number : "1.0-1" }}
+        </label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-footer">
+  
+  <button
+    type="submit"
+    [disabled]="
+      (!this.memberCheked && !this.especeCheked) ||
+
+      (this.memberCheked && !this.membSelected) ||
+
+      (this.membSelected && this.soldeMembre < montant && this.typeMembre != 'A' && this.idMembre != 0 ) ||
+
+      (this.membSelected && this.rechargeMembre < this.montantCons && this.typeMembre != 'A' && this.idMembre != 0) ||
+      (this.membSelected && this.rechargeMembre < montant && this.typeMembre != 'A' && this.idMembre != 0 && this.tv_table == true) ||
+      (this.memberCheked && this.DemiTcheked && !this.membSelected2) ||
+      (this.membSelected2 && this.soldeMembre2 < montant &&  this.typeMembre2 != 'A' && this.idMembre2 != 0) ||
+
+
+      (this.idMembre==this.idMembre2)
+    "
+    class="btn btn-primary"
+    data-bs-dismiss="modal"
+    (click)="onSubmit()"
+  >
+    Valider
+  </button>
+  
+  <button
+    type="button"
+    class="btn btn-secondary"
+    (click)="activeModal.dismiss('Cross click')"
+  >
+    Annuler
+  </button>
+
+</div>

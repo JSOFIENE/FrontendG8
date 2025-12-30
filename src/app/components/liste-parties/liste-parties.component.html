@@ -1,0 +1,62 @@
+<main id="main" class="main" >
+  <div class="row">
+    <div class="col-md-4 ">Liste des parties
+
+        <div class="card">
+            <div class="card-body">
+               
+              <table class="table  table-hover"  
+              selectionMode="single"
+              (selection)="selectedPartieEvent" (onRowSelect)="onRowSelect($event)"    >
+                <thead>
+                    <tr>
+                     <!--  <th scope="col" > ID </th> -->
+                      <th scope="col"> Date partie </th>
+                      <th scope="col"> code Table </th>
+                      <th scope="col"> Total parties </th>
+                      <th scope="col"> Total consomations </th>
+                      <th scope="col"> Montant Total  </th>
+                      
+                   </tr>
+                </thead>
+                <tbody *ngFor="let p of Bpart">
+                   
+                  <tr >
+                     
+                   <!--  <th scope="row"  > {{p.id}}</th> -->
+                    <td>{{p.date_part}}</td>
+                    <td>{{p.code_type}}</td>
+                    <td>{{p.tot_comp}}</td>
+                    <td>{{p.tot_cons}}</td>
+                    <td>{{p.total}}</td>
+                    
+                   <!--  <td><button class="btn btn-danger"  (click)="recuperationID(p)" >id</button><td> -->
+
+                    
+                    </tr> 
+                </tbody> 
+              </table> 
+            </div>
+         </div>
+
+ 
+    </div>
+  
+      <div class="col-md-12"  >Détail partie
+      <input  id="idPartie"  type="text" formControlName="idPartie"   >
+       <!--  <section class="section" >
+               <div class="row" >
+                <div class="col-md-6 " >Compteurs
+                <p> Nombre de click :{{nbr}}</p>
+                <input  id="idPartie"  type="text" formControlName="idPartie"   >
+                </div>
+                <div class="col-md-6 ">Consommations
+
+                </div>
+            </div>
+        </section> -->
+       
+      </div>
+
+  </div>
+</main>

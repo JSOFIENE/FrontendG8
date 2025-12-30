@@ -1,0 +1,150 @@
+<main id="main" class="main">
+   <div class="pagetitle">
+      <h1>Nouvelle partie</h1>
+      <nav>
+         <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a routerLink="/">Home</a></li>
+            <li class="breadcrumb-item">Parties</li>
+            <li class="breadcrumb-item active">Nouvelle partie</li>
+         </ol>
+      </nav>
+   </div>
+
+   <form [formGroup]="PartieForm"  (ngSubmit)="onSubmit()" >
+    <section class="section">
+      
+      <div class="row">
+
+         <div class="col-lg-6">
+            <div class="card">
+               <div class="card-body">
+                  <div class="col-md-4">
+                     <!-- <label for="inputState" class="form-label"  >Type de partie  </label>  -->
+                   <div class="row mb-3">
+                     <div class="col-sm-10">
+                           <input  type="text" class="form-control" id="inputDateTab"    formControlName="dateP" placeholder="dd/mm/yyyy"   >
+                           <input  type="text" class="form-control" id="inputTypeTab"   formControlName="typeP"  >     
+
+                              <label for="inputEmail3" class="col-sm-3 col-form-labe1" disable >Code</label>
+                              <input  type="text" class="form-control" id="inputIdTab"   formControlName="idtype"  >
+                                                        
+                              <label for="inputEmail3" class="col-sm-4 col-form-label">Nom</label>
+                              <input type="text"   class="form-control" id="inputNomTab"     formControlName="name"    [disabled]="true">
+                     </div>    
+                   </div>
+
+
+                     <div class="col-sm-10">
+                        <h2>Type</h2>
+                        <div class="form-check"> 
+                           <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1"  data-bs-toggle="modal" data-bs-target="#basicModal">
+                            <label class="form-check-label" for="gridRadios1"> Billard </label>  
+                        </div>
+
+
+                            <div  class="modal fade" id="basicModal" tabindex="-1">
+                           <div class="modal-dialog">
+                              <div class="modal-content">
+                                 <div class="modal-header">
+                                    <h5 class="modal-title" >Choisir Tables</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                 </div>
+                                  <div class="modal-body"> 
+
+                                 <table  class="table">
+                                    <thead>
+                                        <tr >
+                                          <th scope="col" > ID </th>
+                                          <th scope="col"> name </th>
+                                          <th scope="col"> description </th>
+                                          
+                                       </tr>
+                                    </thead>
+                                    <tbody *ngFor="let t of Btable">
+                                       
+                                      <tr >
+                                         
+                                        <th scope="row" >{{t.id}}</th>
+                                        <td>{{t.name}}</td>
+                                        <td>{{t.description}}</td>
+                                        <td> <input class="form-check-input" type="radio" name="gridRadiost" id="gridRadios1t" value="option1t" (click)="LigneSelectTable(t)"></td>                                                                               
+                                        
+                                        </tr> 
+                                    </tbody>
+                                  </table> 
+
+                                 </div>
+                                 
+                                 <div class="modal-footer"> 
+                                    <button type="button" class="btn btn-primary"   data-bs-dismiss="modal">Valider</button>
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal-Table">Quitter</button>
+                                 </div>
+                                 
+                                    
+                              </div>
+                           </div>
+                        </div>
+                          
+<!--
+                     <div class="form-check"> 
+                        <input class="form-check-input" type="radio" name="gridRadios" id="gridRadios2" value="option2"  > <label class="form-check-label" for="gridRadios2"> Play Station </label>
+                     </div>-->
+                        
+                     </div>
+                          <!--  <select id="inputState" class="form-select">
+                              <option selected></option>
+                              <option  *ngFor="let p of Btable">{{p.name}}</option>
+                           </select> -->
+                     
+                  </div>
+                  <div  class="row">
+                    <button id="startbtn" type="submit"  class="btn btn-success" *ngIf="!started"   (click)='startTimer()' >Lancer nouveau compteur</button>
+                    <button id="pausebtn" class="btn btn-danger" *ngIf="started" (click)='pauseTimer()'>Arreter compteur</button> 
+                  </div>
+<!--                   <div  class="accordion accordion-flush" id="accordionFlushExample">
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingTwo">
+                           
+                           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo"> Compteur 
+                              
+                           </button>
+                        </h2>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                           <app-compteur></app-compteur>
+                        </div>
+                     </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingThree"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree"> Joueurs </button></h2>
+                        <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                         </div>
+                     </div>
+                     <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingFor"> <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFor" aria-expanded="false" aria-controls="flush-collapseFor"> Consomation   :{{nbrcons}} , Total : {{mntcons}} </button></h2>
+                        <div id="flush-collapseFor" class="accordion-collapse collapse" aria-labelledby="flush-headingFor" data-bs-parent="#accordionFlushExample">
+                           <div class="col-md-4">
+                              
+                                 <div formArrayName="consomation" >
+                                  <button type="button" class="btn btn-secondary"   (click)="addConsomation()" >+ Ajouter</button>
+                                
+                                   <div *ngFor="let alias of consomation.controls; let i=index" >
+                                     <select id="inputState2" class="form-select" [value]="prds">
+                                       <option  *ngFor="let p of Bproduit">{{p.name}}{{p.pu}} </option>
+                                     </select>
+                                    </div>
+                                    
+                              </div>
+                           
+                           </div>
+                        </div>
+                     </div>
+                  </div> -->
+               </div>
+            </div>
+         </div>
+      </div>
+   
+    </section>
+   </form> 
+   
+</main>
