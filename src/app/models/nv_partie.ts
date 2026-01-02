@@ -14,4 +14,5 @@ export class nv_Partie {
     entrainement:number;
     codebox:number;
     tv_table : number;
+    alerte_mnt: number;
 }

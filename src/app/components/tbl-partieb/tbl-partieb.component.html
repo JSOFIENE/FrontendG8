@@ -28,9 +28,8 @@
                 >
                   <td style="text-align: center">{{ p.date_part }}</td>
                   <td style="font-weight: bold">
-                    {{ p.libelle_tab }}    {{ p.alertemontant }}
-
-                    <i *ngIf="p.alertemontant > 0" class="ri-alarm-line"></i>
+                    {{ p.libelle_tab }}   
+                    <i *ngIf="p.alerte_mnt > 0" class="ri-alarm-line"   >  {{ p.alerte_mnt }}</i>   
                     <i *ngIf="p.entrainement == 1" class="bx bx-run"></i>
                   </td>
                   <td style="text-align: center; align-items: center">

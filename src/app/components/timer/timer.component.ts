@@ -5,9 +5,10 @@ import {
   Input,
   OnDestroy,
   OnInit,
-  ViewChild,
+  ViewChild
 } from '@angular/core';
 import { CompteurService } from 'src/app/services/compteur.service';
+import { PartieService } from 'src/app/services/partie.service';
 
 @Component({
   selector: 'app-timer',
@@ -28,13 +29,16 @@ export class TimerComponent implements OnInit, OnDestroy {
 
   @Input() codepart: any;
   Bcompt: any;
+  Bpart: any;
   BTotCompt: any;
+  BTotPart: any;
   ComptEncours: any;
   @ViewChild('audioPlayer') audioPlayerRef: ElementRef<HTMLAudioElement>;
   alerter: number = 0;
   constructor(
     private cdr: ChangeDetectorRef,
-    private compteurService: CompteurService
+    private compteurService: CompteurService,
+    private partiService :PartieService,
   ) {}
 
   ngOnInit(): void {
@@ -52,21 +56,24 @@ export class TimerComponent implements OnInit, OnDestroy {
         this.Bcompt = data;
         if (this.Bcompt) {
           this.started = true;
+          this.AfficherTotPartieB(this.codepart); 
           this.compteurService.AvoirTotComptB(this.Bcompt.id).subscribe(
             (data) => {
               this.BTotCompt = data;
               this.ComptEncours = this.BTotCompt;
-              this.alerter==this.Bcompt.alertemontant;
+              
               console.log("cccommmmpteeeuuur",this.ComptEncours)  ;
-               console.log("this.Bcompt.alertemontant",this.Bcompt.alertemontant)   ;      
-               console.log("this.alerter",this.alerter)   ;    
-              // if ( this.alerter !=null && this.alerter > 0 &&  this.ComptEncours>=this.alerter){
+              console.log("Totttt",this.Bpart.tot_compteur)  ;
+              console.log("cccommmmpteeeuuur + TOT ",this.ComptEncours + this.Bpart.tot_compteur)  ;
+               console.log("alerte_mnt",this.Bpart.alerte_mnt)   ;      
+                            // if ( this.alerter !=null && this.alerter > 0 &&  this.ComptEncours>=this.alerter){
               //   this.playSound();
               //   this.cdr.detectChanges();
               // }
 
-              if ( this.Bcompt.alertemontant !=null && this.Bcompt.alertemontant > 0 &&  this.ComptEncours>=this.Bcompt.alertemontant){
-                  this.playSound();
+              if (  this.Bpart.alerte_mnt !=null &&  this.Bpart.alerte_mnt > 0 &&  this.ComptEncours + this.Bpart.tot_compteur>=this.Bpart.alerte_mnt ){
+                this.playSound();
+               
                   this.cdr.detectChanges();
                 }
 
@@ -88,6 +95,21 @@ export class TimerComponent implements OnInit, OnDestroy {
   }
  
 
+  public AfficherTotPartieB(codepart: number) {
+    this.alerter==0;
+    return this.partiService.FindPartieById(codepart).subscribe(
+      (data) => {
+        this.Bpart = data;
+             },
+      (err) => {
+        console.error(err);
+      }
+    );
+  }
+
+
+
+
   startTimer() {
     
 
@@ -102,6 +124,16 @@ export class TimerComponent implements OnInit, OnDestroy {
   playSound() {
     const audioPlayer = this.audioPlayerRef.nativeElement;
     audioPlayer.play();
+    
+  }
+
+  showConfirmationMessage() {
+    const isContinue = confirm('Voulez-vous continuer la partie ?');
+    if (isContinue) {
+     
+    } else {
+     
+    }
   }
 
   pauseTimer() {

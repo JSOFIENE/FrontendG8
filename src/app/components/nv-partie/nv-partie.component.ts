@@ -48,6 +48,7 @@ export class NvPartieComponent implements OnInit {
     codebox: [],
     mntalerte: [0],
     tv_table: [0],
+    alerte_mnt:[0],
   });
 
   @Input() code_type: string;
@@ -220,7 +221,9 @@ export class NvPartieComponent implements OnInit {
           newid: this.nv_partie.id,
           entrainement: this.Entcheked,
           tv_table:this.Bpart.tv_table,
+          alerte_mnt:Number(this.nv_partieForm.value.mntalerte),
           codebox: this.nv_partie.codebox,
+
         });
         this.nv_partie = this.nv_partieForm.value;
 

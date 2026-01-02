@@ -174,7 +174,7 @@ export class TblPartiebComponent implements OnInit {
     
     this.nvpartieService.listDesParties.subscribe(res=>{
       if (res) {
-       console.log("this.parentData",this.parentData)
+       console.log("this.parentDataaaaa",this.parentData)
         this.parentData = res;
         if (this.parentData?.length == 0){
           this.libelleTab='';

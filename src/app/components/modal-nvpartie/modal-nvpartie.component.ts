@@ -29,6 +29,7 @@ export class ModalNvpartieComponent {
   ComptpsCheked = 0;
   Entcheked :number;
   AlrMntcheked :number = 0;
+  Payecheked: number=0;
   nv_compteur: any;
   id:any;
   selectedTab : any;
@@ -123,7 +124,7 @@ export class ModalNvpartieComponent {
       this.nv_partie.tv_table = 1;
       this.compteur.tv_table = 1;
     }
-
+     this.nv_partie.alerte_mnt= this.AlerteMontant;
     } 
     
     return this.nvpartieService.CreatePartie(this.nv_partie).subscribe(
@@ -170,10 +171,7 @@ export class ModalNvpartieComponent {
 
  
   this.compteur.alertemontant=this.AlerteMontant;
-  console.log("aaaaaaaaaa",this.AlerteMontant);
-
-    this.compteur.duree=0;
-
+      this.compteur.duree=0;
     return this.compteurService.CreateCompteur(this.compteur).subscribe(
       (data) => {
         this.nv_compteur=data;

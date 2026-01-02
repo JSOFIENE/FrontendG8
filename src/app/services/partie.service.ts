@@ -21,10 +21,7 @@ export class PartieService {
 
   public CreatePartie(nv_part: nv_Partie) {
     return this.httpClient.post(
-      host + '/nvpart/addNV_Part',
-      nv_part,
-      httpOptions
-    );
+      host + '/nvpart/addNV_Part', nv_part,  httpOptions );
   }
 
   
