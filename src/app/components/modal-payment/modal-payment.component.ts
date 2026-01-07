@@ -53,6 +53,7 @@ export class ModalPaymentComponent {
   @Input() public type: any;
   @Input() public codetype: any;
   @Input() public montant: any;
+  
  
 
   @Output() passEntryp: EventEmitter<any> = new EventEmitter();
@@ -109,6 +110,7 @@ export class ModalPaymentComponent {
   ListepartEtat: any;
   listecompt: any;
   listecons: any;
+  payee: number;
   constructor(
     private fbpayement: FormBuilder,
     public activeModal: NgbActiveModal,
@@ -147,6 +149,9 @@ export class ModalPaymentComponent {
   }
 
   ngOnInit(): void {
+
+
+
     if (this.type == 'Compteur') {
       this.montantCompt = this.montant;
       
@@ -173,8 +178,7 @@ export class ModalPaymentComponent {
             this.montantCons = this.Bpart.tot_conso;
             this.montantCompt = this.Bpart.tot_compteur;
             this.Entrainement=this.Bpart.Entrainement;
-            this.tv_table=this.Bpart.tv_table;           
-            
+            this.tv_table=this.Bpart.tv_table;   
           }
         },
         (err) => {
@@ -182,7 +186,25 @@ export class ModalPaymentComponent {
         }
       );
     }
-
+    if (this.payee == 1) {
+      console.log("modalpayment payee",this.payee);
+      this.mvt.code_partie = this.codepart;
+      this.mvt.nature = this.type;
+      this.mvt.code_nature = this.codetype;
+      this.mvt.sens = 'C';
+      this.mvt.montant = this.montant;
+  
+      this.mvt.code_membre = 0;
+      this.mvt.solde = 0;
+      this.mvt.matricule = this.userId.toString();
+  
+      this.AjouterMouvement(this.mvt, this.mvt.code_membre);
+  
+      // ✅ fermer immédiatement le modal
+      this.passBack();
+  
+      return; // ⛔ STOP TOUT LE RESTE
+    }
     this.membreService.ListeMembre().subscribe(
       (data) => {
         this.Bmemb = data;
@@ -219,6 +241,9 @@ export class ModalPaymentComponent {
   }
 
   onSubmit() {
+
+   
+
     this.mvt.code_partie = this.codepart;
     this.mvt.nature = this.type;
     this.mvt.code_nature = this.codetype;
@@ -439,6 +464,7 @@ console.log("this.especeCheked aaaaa",this.especeCheked);
         }
 
         if (this.type == 'Consomation') {
+          console.log("PParti",this.codepart);
           this.consomationService.PayementCons(this.codetype).subscribe(
             (data) => {
               if (this.codepart != 0) {

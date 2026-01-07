@@ -41,6 +41,7 @@ export class ModalConsoComponent {
   partieselected: any;
   ListepartEtat:any;
   listecons:any;
+  Payecheked: number=0;
 
   constructor(
     public activeModal: NgbActiveModal,

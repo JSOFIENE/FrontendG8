@@ -125,6 +125,11 @@ export class ModalNvpartieComponent {
       this.compteur.tv_table = 1;
     }
      this.nv_partie.alerte_mnt= this.AlerteMontant;
+
+     if (this.Payecheked){
+      this.nv_partie.payee = 1;
+    }
+
     } 
     
     return this.nvpartieService.CreatePartie(this.nv_partie).subscribe(
@@ -222,8 +227,10 @@ export class ModalNvpartieComponent {
     this.passBack();
   }
   effacer() {
+    this.Entcheked=0;
     this.AlrMntcheked=0;
     this.ComptpsCheked = 0;
+    this.Payecheked=0;
   
   }
 }

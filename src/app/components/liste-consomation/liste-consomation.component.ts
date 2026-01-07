@@ -1,7 +1,9 @@
 import { ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Consomation } from 'src/app/models/consomation';
+import { mouvement } from 'src/app/models/mouvement';
 import { ConsomationService } from 'src/app/services/consomation.service';
+import { MouvementService } from 'src/app/services/mouvement.service';
 import { PartieService } from 'src/app/services/partie.service';
 import { ModalPaymentComponent } from '../modal-payment/modal-payment.component';
 
@@ -25,7 +27,8 @@ export class ListeConsomationComponent implements OnInit {
       private  consomationService:ConsomationService,
       private modalService: NgbModal, 
       private cdr: ChangeDetectorRef,
-      private nvpartieService: PartieService,) {
+      private nvpartieService: PartieService,
+     ) {
      
           
    }
@@ -109,7 +112,6 @@ export class ListeConsomationComponent implements OnInit {
         }
       );
     }
-
 
    
 }

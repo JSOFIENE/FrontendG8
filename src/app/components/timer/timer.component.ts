@@ -57,15 +57,13 @@ export class TimerComponent implements OnInit, OnDestroy {
         if (this.Bcompt) {
           this.started = true;
           this.AfficherTotPartieB(this.codepart); 
+          console.log("ttttttttttteeee",this.Bcompt.id)  ;
           this.compteurService.AvoirTotComptB(this.Bcompt.id).subscribe(
             (data) => {
               this.BTotCompt = data;
               this.ComptEncours = this.BTotCompt;
               
-              console.log("cccommmmpteeeuuur",this.ComptEncours)  ;
-              console.log("Totttt",this.Bpart.tot_compteur)  ;
-              console.log("cccommmmpteeeuuur + TOT ",this.ComptEncours + this.Bpart.tot_compteur)  ;
-               console.log("alerte_mnt",this.Bpart.alerte_mnt)   ;      
+             
                             // if ( this.alerter !=null && this.alerter > 0 &&  this.ComptEncours>=this.alerter){
               //   this.playSound();
               //   this.cdr.detectChanges();

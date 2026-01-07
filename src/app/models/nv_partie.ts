@@ -15,4 +15,5 @@ export class nv_Partie {
     codebox:number;
     tv_table : number;
     alerte_mnt: number;
+    payee: number;
 }

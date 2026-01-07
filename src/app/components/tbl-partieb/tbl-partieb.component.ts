@@ -131,13 +131,14 @@ export class TblPartiebComponent implements OnInit {
     });
   }
 
-  openModalPayement(codepart: number, type_part: number, montant: number) {
+  openModalPayement(codepart: number, type_part: number, montant: number, payee: number) {
     const modalRef = this.modalService.open(ModalPaymentComponent);
 
     modalRef.componentInstance.codepart = codepart;
     modalRef.componentInstance.type = type_part;
     modalRef.componentInstance.codetype = codepart;
     modalRef.componentInstance.montant = montant;
+    modalRef.componentInstance.payee = payee;
    
     modalRef.result.then((result) => {
       if (result) {

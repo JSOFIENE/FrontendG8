@@ -54,13 +54,38 @@
             formControlName="qte_cons"
           />
         </label>
+
+        <label
+          
+        class="form-check-label"
+        for="gridCheck3"
+      >
+        <input
+          class="form-check-input"
+          type="checkbox"
+          id="gridCheck3"
+          name="Payee"
+          [(ngModel)]="Payecheked"
+          [disabled]="
+          !consomationForm.valid ||
+          ((consomationForm.get('qte_cons')?.value ?? 0) < 1)
+        "
+         
+        
+        />
+        Payé
+      </label>
+
       </div>
     </div>
   </div>
   <div class="modal-footer">
     <button
       type="submit"
-      [disabled]="!consomationForm.valid "
+      [disabled]="
+      !consomationForm.valid ||
+      ((consomationForm.get('qte_cons')?.value ?? 0) <= 0)
+    "
       class="btn btn-primary"
       data-bs-dismiss="modal"
     >
