@@ -7,7 +7,7 @@
                   <thead>
                 
                       <tr>
-                      
+                        <th scope="col"> Client </th>
                         <th scope="col"> Produit </th>
                         <th scope="col"> Quantité </th>
                         <th scope="col"> Montant </th>
@@ -23,6 +23,7 @@
                       <td>{{p.libelle_prd}}</td>
                       <td style="text-align: right">{{p.qte_cons}}</td>
                       <td style="text-align: right">{{p.total_cons | number : "1.1-1"}}</td>
+                      <td>{{p.client}}</td>
                       <td>
                         <div >
                            <button class="btn btn-danger"  *ngIf=" p.etat !='P'"  (click)="openModalPayement( p.codepart ,p.id ,p.total_cons )" >Payement</button> 

@@ -7,5 +7,6 @@ export class Consomation {
     total_cons : number ;
     etat : String ;
     mnt_paye : number ;
+    client : String ;
   
 }

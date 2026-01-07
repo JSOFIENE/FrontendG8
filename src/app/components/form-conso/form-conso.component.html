@@ -62,7 +62,20 @@
                      
                     />
                   </label>
-                  
+                  <label for="inputClt" class="form-label"
+                  >Client
+                  <input
+                    type="string"
+                    size="20"
+                    class="form-control"
+                    id="inputClt"
+                    [(ngModel)]="client"
+                    name="client"
+                    [ngModelOptions]="{ standalone: true }"
+                   
+                  />
+                </label>
+
                   <label
           
                   class="form-check-label"

@@ -34,6 +34,7 @@ export class ModalConsoComponent {
     prix_prd: [''],
     qte_cons: ['1', Validators.required],
     etat: ['O'],
+    client: [''],
   });
   prix_prd: number;
   qtestock_prd: number;
@@ -45,7 +46,7 @@ export class ModalConsoComponent {
   payedChecked: boolean = false;
 
   payee:number=0;
-
+  client:string;
   constructor(
     public activeModal: NgbActiveModal,
     private produitService: ProduitService,
@@ -107,6 +108,7 @@ export class ModalConsoComponent {
     this.comnsomation.qte_cons = Number(this.consomationForm.value.qte_cons);
     this.comnsomation.total_cons =
       Number(this.consomationForm.value.qte_cons) * this.prix_prd;
+      this.comnsomation.client=this.client;
 
     return this.consomationService
       .CreateConsomation(this.comnsomation)
