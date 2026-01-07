@@ -120,12 +120,8 @@ export class FormConsoComponent {
     montant: number,
     payee: number
   ): Promise<any> {
-  
-    console.log("openModalPayementeeee22222", payee);
-  
     const modalRef = this.modalService.open(ModalPaymentComponent);
-  
-    modalRef.componentInstance.codepart = 0;
+      modalRef.componentInstance.codepart = 0;
     modalRef.componentInstance.type = "Consomation";
     modalRef.componentInstance.codetype = codepart;
     modalRef.componentInstance.montant = montant;
@@ -163,7 +159,6 @@ export class FormConsoComponent {
           console.log("payeeeeee",this.payee);
           console.log("total consssss",this.comnsomation.total_cons);
           if (this.payee == 1) {
-
             this.openModalPayement(
               this.Bcons.id,
               0,

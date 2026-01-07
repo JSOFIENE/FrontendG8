@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Consomation } from 'src/app/models/consomation';
 import { mvtstock } from 'src/app/models/mvtstock';
 import { nv_Partie } from 'src/app/models/nv_partie';
@@ -11,6 +11,7 @@ import { PartieService } from 'src/app/services/partie.service';
 import { ProduitService } from 'src/app/services/produit.service';
 import { PsService } from 'src/app/services/ps.service';
 import { TableService } from 'src/app/services/table.service';
+import { ModalPaymentComponent } from '../modal-payment/modal-payment.component';
 
 @Component({
   selector: 'app-modal-conso',
@@ -41,7 +42,9 @@ export class ModalConsoComponent {
   partieselected: any;
   ListepartEtat:any;
   listecons:any;
-  Payecheked: number=0;
+  payedChecked: boolean = false;
+
+  payee:number=0;
 
   constructor(
     public activeModal: NgbActiveModal,
@@ -54,6 +57,7 @@ export class ModalConsoComponent {
     private psService: PsService,
     private nvpartieService: PartieService,
     private cdr: ChangeDetectorRef,
+    private modalService: NgbModal
   ) {
     this.produitService.ListeProduit().subscribe(
       (data) => {
@@ -86,6 +90,10 @@ export class ModalConsoComponent {
   }
 
   onSubmit() {
+    console.log("payedChecked2222",this.payedChecked);
+    if (this.payedChecked){
+      this.payee=1;
+      }
     this.AjoutConsomation(this.prdSelected);
     this.effacer();
     this.passBack();
@@ -114,6 +122,37 @@ export class ModalConsoComponent {
               this.comnsomation.qte_cons,
               this.comnsomation.total_cons
             );
+            console.log("payeee22222",this.payee);
+            console.log("total conss22222",this.comnsomation.total_cons);
+            if (this.payee==1) {
+
+              this.openModalPayement(
+                this.Bcons.id,
+                this.Bcons.code_part,
+                this.Bcons.total_cons,
+                1
+              );
+            
+              this.consomationService.PayementCons(this.Bcons.id).subscribe(
+                  (data) => {
+                    console.log("code partie22222",this.comnsomation.codepart);
+                    return this.partieService.MAjTotConsPartie(this.comnsomation.codepart).subscribe(
+                      (data) => {
+                       
+                        this.AfficherConsPart(this.comnsomation.codepart);
+                        this.AfficherPartiesEtat('O');
+                      },
+                      (err) => {
+                        console.error(err);
+                      }
+                    );
+                    console.log('Paiement2222 effectué');
+                  },
+                  (err) => {
+                    console.error(err);
+                  }
+                );
+            }
           }
         },
         (err) => {
@@ -121,6 +160,23 @@ export class ModalConsoComponent {
         }
       );
   }
+
+  openModalPayement(
+    codepart: number,
+    type_part: number,
+    montant: number,
+    payee: number
+  ): Promise<any> {
+    const modalRef = this.modalService.open(ModalPaymentComponent);
+      modalRef.componentInstance.codepart = 0;
+    modalRef.componentInstance.type = "Consomation";
+    modalRef.componentInstance.codetype = codepart;
+    modalRef.componentInstance.montant = montant;
+    modalRef.componentInstance.payee = payee;
+  
+    return modalRef.result; // ✅ TRÈS IMPORTANT
+  }
+
 
   effacer() {
     this.consomationForm.reset();

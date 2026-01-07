@@ -65,7 +65,8 @@
           type="checkbox"
           id="gridCheck3"
           name="Payee"
-          [(ngModel)]="Payecheked"
+          [(ngModel)]="payedChecked"
+          [ngModelOptions]="{ standalone: true }"
           [disabled]="
           !consomationForm.valid ||
           ((consomationForm.get('qte_cons')?.value ?? 0) < 1)
