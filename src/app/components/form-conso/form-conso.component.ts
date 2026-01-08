@@ -128,7 +128,7 @@ export class FormConsoComponent {
     modalRef.componentInstance.codetype = codepart;
     modalRef.componentInstance.montant = montant;
     modalRef.componentInstance.payee = payee;
-  
+    this.consomationService.refreshCount('O');
     return modalRef.result; // ✅ TRÈS IMPORTANT
   }
 
@@ -158,8 +158,11 @@ export class FormConsoComponent {
               this.comnsomation.total_cons
             );
             this.AfficherConsEtat('O');
+            this.consomationService.refreshCount('O');
+        
         
           console.log("payeeeeee",this.payee);
+        
           console.log("total consssss",this.comnsomation.total_cons);
           if (this.payee == 1) {
             this.openModalPayement(
